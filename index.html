@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payal's Midnight Blue Sanctuary 🦋✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #020308;
+      --bg-abyss: #050c1d;
+      --bg-sapphire: #0a1b42;
+      --blue-core: #2563eb;
+      --blue-electric: #38bdf8;
+      --blue-cyan: #00e5ff;
+      --blue-soft: #93c5fd;
+      --glass-bg: rgba(7, 15, 36, 0.58);
+      --glass-border: rgba(96, 165, 250, 0.24);
+      --glass-highlight: rgba(186, 230, 253, 0.14);
+      --text-main: #f0f7ff;
+      --text-muted: #94b3d8;
+      --danger-glow: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(37, 99, 235, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(0, 229, 255, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(29, 78, 216, 0.28) 0%, transparent 55%),
+        linear-gradient(155deg, #010206 0%, #050d22 48%, #02040b 100%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient Aurora Blobs */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatOrb 17s ease-in-out infinite alternate;
+    }
+    .aurora-1 { width: 440px; height: 440px; background: #1d4ed8; top: -120px; left: -120px; }
+    .aurora-2 { width: 400px; height: 400px; background: #0284c7; bottom: -130px; right: -90px; animation-delay: -6s; }
+    .aurora-3 { width: 300px; height: 300px; background: #00e5ff; top: 45%; left: 55%; opacity: 0.14; animation-delay: -11s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -38px) scale(1.16); }
+    }
+
+    #starCanvas, #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #fxCanvas { z-index: 48; }
+
+    /* Interactive Butterfly Layer */
+    #butterfly-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 42;
+      overflow: hidden;
+    }
+
+    .butterfly {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.8));
+      transition: filter 0.25s ease;
+      will-change: transform, left, top;
+    }
+    .butterfly:hover {
+      filter: drop-shadow(0 0 24px rgba(0, 229, 255, 1));
+    }
+
+    .wing-left, .wing-right {
+      transform-origin: center;
+      animation: flapLeft 0.34s ease-in-out infinite alternate;
+    }
+    .wing-right { animation-name: flapRight; }
+    @keyframes flapLeft {
+      0% { transform: scaleX(1) rotateY(0deg); }
+      100% { transform: scaleX(0.4) rotateY(40deg); }
+    }
+    @keyframes flapRight {
+      0% { transform: scaleX(1) rotateY(0deg); }
+      100% { transform: scaleX(0.4) rotateY(-40deg); }
+    }
+
+    /* 2026 Spotlight Glass Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 var(--glass-highlight);
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 65%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ================= PASSCODE LOCK SCREEN ================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at center, rgba(9, 22, 56, 0.78) 0%, rgba(1, 3, 9, 0.96) 100%);
+      backdrop-filter: blur(20px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.2);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-vault {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 26px 26px;
+      text-align: center;
+      animation: vaultEntry 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes vaultEntry {
+      from { opacity: 0; transform: translateY(32px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .lock-emblem {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.38), rgba(0, 229, 255, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.25);
+      transition: transform 0.4s ease;
+    }
+    .lock-emblem.unlocking {
+      transform: scale(1.25) rotate(12deg);
+      box-shadow: 0 0 42px rgba(0, 229, 255, 0.8);
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue-electric);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .lock-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 12%, #7dd3fc 55%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .lock-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    /* Passcode Dots */
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .code-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(147, 197, 253, 0.45);
+      background: rgba(15, 23, 42, 0.65);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .code-dot.filled {
+      background: var(--blue-cyan);
+      border-color: #ffffff;
+      box-shadow: 0 0 18px var(--blue-cyan), 0 0 6px #fff;
+      transform: scale(1.22);
+    }
+    .code-dot.error {
+      background: var(--danger-glow);
+      border-color: #ffe4e6;
+      box-shadow: 0 0 16px var(--danger-glow);
+    }
+    .code-dot.success {
+      background: #00e5ff;
+      border-color: #fff;
+      box-shadow: 0 0 26px #00e5ff;
+      transform: scale(1.38);
+    }
+
+    .dots-row.shake {
+      animation: shakeRow 0.48s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shakeRow {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(7px); }
+      30%, 50%, 70% { transform: translateX(-9px); }
+      40%, 60% { transform: translateX(9px); }
+    }
+
+    /* Voice Subtitle Box */
+    .voice-feedback {
+      min-height: 62px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: rgba(2, 8, 23, 0.62);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #cfe8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .voice-feedback.error-msg {
+      border-color: rgba(251, 113, 133, 0.48);
+      color: #fecdd3;
+      background: rgba(55, 10, 24, 0.48);
+    }
+    .voice-feedback.success-msg {
+      border-color: rgba(0, 229, 255, 0.65);
+      color: #e0f7ff;
+      background: rgba(6, 40, 75, 0.68);
+    }
+
+    /* Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 280px;
+      margin: 0 auto 14px;
+    }
+
+    .key-btn {
+      height: 60px;
+      border-radius: 18px;
+      border: 1px solid rgba(96, 165, 250, 0.26);
+      background: linear-gradient(145deg, rgba(19, 38, 82, 0.58), rgba(5, 12, 30, 0.85));
+      color: #f8fafc;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .key-btn span.sub {
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: -2px;
+    }
+    .key-btn:hover {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.48), rgba(10, 25, 58, 0.88));
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+    .key-btn:active {
+      transform: scale(0.92);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.6);
+    }
+    .key-btn.action-key {
+      font-size: 0.96rem;
+      color: var(--blue-soft);
+    }
+
+    .lock-hint {
+      font-size: 0.77rem;
+      color: rgba(148, 179, 216, 0.75);
+      margin-top: 4px;
+    }
+
+    /* ================= BENGALI PORTAL REVEAL ================= */
+    #bengali-portal {
+      position: fixed;
+      inset: 0;
+      z-index: 58;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: radial-gradient(circle at center, rgba(12, 48, 114, 0.9), rgba(2, 4, 12, 0.97));
+      backdrop-filter: blur(24px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #bengali-portal.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .portal-card {
+      max-width: 630px;
+      width: 100%;
+      padding: 38px 28px;
+      text-align: center;
+      transform: translateY(24px) scale(0.92);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #bengali-portal.active .portal-card {
+      transform: translateY(0) scale(1);
+    }
+    .bengali-script {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(1.28rem, 3.2vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.62;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 16px 0;
+    }
+    .bengali-meaning {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* ================= MAIN EXPERIENCE ================= */
+    #main-site {
+      position: relative;
+      z-index: 10;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 96px 20px 80px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+    }
+    #main-site.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 2026 Floating Dynamic Island Navbar */
+    .dynamic-island {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 52;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 16px;
+      border-radius: 999px;
+      background: rgba(4, 10, 26, 0.82);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.65), 0 0 26px rgba(37, 99, 235, 0.22);
+      max-width: calc(100vw - 20px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .island-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--blue-cyan);
+      box-shadow: 0 0 10px var(--blue-cyan);
+      animation: pulseGlow 1.8s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.6; }
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      background: rgba(30, 64, 175, 0.28);
+      color: #e0f2fe;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover {
+      background: rgba(37, 99, 235, 0.58);
+      border-color: var(--blue-cyan);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+    .pill-btn:active { transform: scale(0.95); }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--blue-cyan);
+      border-radius: 2px;
+      animation: eqDance 0.7s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars.paused span { animation: none; height: 3px !important; opacity: 0.45; }
+    @keyframes eqDance {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 38px 24px 44px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.26), rgba(0, 229, 255, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #bae6fd;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 42%, #00e5ff 78%, #3b82f6 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s linear infinite;
+      margin-bottom: 16px;
+    }
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      padding: 13px 25px;
+      border-radius: 16px;
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 52%, #00b4d8 100%);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(0, 229, 255, 0.55);
+    }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-glass {
+      padding: 13px 23px;
+      border-radius: 16px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(15, 32, 70, 0.52);
+      color: #e0f2fe;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(30, 64, 175, 0.48);
+      border-color: var(--blue-cyan);
+      transform: translateY(-2px);
+    }
+    .btn-glass:active { transform: scale(0.96); }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-12 { grid-column: span 12; }
+
+    @media (max-width: 900px) {
+      .col-span-7, .col-span-5, .col-span-6 {
+        grid-column: span 12;
+      }
+    }
+
+    .bento-card {
+      padding: 26px;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), 0 0 32px rgba(37, 99, 235, 0.24);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #f0f9ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-chip {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .quote-display {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(2, 8, 22, 0.64);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin-bottom: 18px;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Interactive Traits */
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .traits-grid { grid-template-columns: 1fr; }
+    }
+
+    .trait-tile {
+      padding: 17px 15px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(16, 34, 74, 0.58), rgba(4, 10, 26, 0.78));
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: left;
+      font-family: 'Outfit', sans-serif;
+    }
+    .trait-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue-cyan);
+      box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2);
+    }
+    .trait-tile.revealed {
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.34), rgba(7, 25, 62, 0.86));
+      border-color: #38bdf8;
+    }
+    .trait-emoji { font-size: 1.6rem; margin-bottom: 6px; display: block; }
+    .trait-label { font-weight: 600; font-size: 0.96rem; color: #e0f2fe; margin-bottom: 4px; }
+    .trait-msg { font-size: 0.83rem; color: #94b3d8; line-height: 1.45; }
+
+    /* Interactive Wish Sky */
+    .wish-sky {
+      position: relative;
+      height: 245px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.34) 0%, transparent 65%),
+        linear-gradient(180deg, #02050f 0%, #071430 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      overflow: hidden;
+      cursor: crosshair;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      user-select: none;
+    }
+    .wish-sky-hint {
+      pointer-events: none;
+      color: rgba(186, 230, 253, 0.76);
+      font-size: 0.94rem;
+      z-index: 2;
+    }
+    .lantern {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.38rem;
+      animation: riseLantern 4.2s ease-out forwards;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
+      z-index: 3;
+      white-space: nowrap;
+    }
+    @keyframes riseLantern {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+      15% { opacity: 1; transform: translate(-50%, -25px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -240px) scale(0.85); }
+    }
+
+    /* Secret Envelope */
+    .envelope-box {
+      padding: 22px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(13, 30, 70, 0.65), rgba(4, 9, 24, 0.85));
+      border: 1px dashed rgba(96, 165, 250, 0.45);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .envelope-box:hover {
+      border-style: solid;
+      border-color: var(--blue-cyan);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
+    }
+    .letter-content {
+      display: none;
+      text-align: left;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(96, 165, 250, 0.2);
+      color: #dbeafe;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      animation: fadeSlide 0.55s ease;
+    }
+    .envelope-box.open .letter-content { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Emoji Dock & Glow Meter */
+    .emoji-dock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .emoji-pill {
+      padding: 10px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      background: rgba(12, 27, 60, 0.64);
+      color: #e0f2fe;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+      font-family: 'Outfit', sans-serif;
+    }
+    .emoji-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      border-color: var(--blue-cyan);
+      background: rgba(37, 99, 235, 0.45);
+    }
+    .emoji-pill:active { transform: scale(0.92); }
+
+    .star-meter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 8px;
+      flex-wrap: wrap;
+    }
+    .glow-star {
+      font-size: 2rem;
+      cursor: pointer;
+      filter: grayscale(0.75) opacity(0.55);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+      background: none;
+      border: none;
+    }
+    .glow-star:hover, .glow-star.lit {
+      filter: grayscale(0) opacity(1) drop-shadow(0 0 14px #00e5ff);
+      transform: scale(1.25) rotate(8deg);
+    }
+
+    /* ================= MINI ARCHERY GAME ================= */
+    .archery-wrap {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .archery-wrap { grid-template-columns: 1fr; }
+    }
+
+    .archery-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background:
+        radial-gradient(circle at 80% 50%, rgba(37, 99, 235, 0.25), transparent 60%),
+        linear-gradient(180deg, #020510 0%, #071430 100%);
+      min-height: 310px;
+      touch-action: none;
+    }
+
+    #archeryCanvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .archery-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(3, 10, 28, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .archery-status {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(10, 25, 58, 0.65);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #dbeafe;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .archery-status.sad {
+      border-color: rgba(251, 113, 133, 0.45);
+      background: rgba(55, 12, 28, 0.42);
+      color: #fecdd3;
+    }
+    .archery-status.perfect {
+      border-color: rgba(0, 229, 255, 0.65);
+      background: rgba(6, 48, 86, 0.65);
+      color: #e0f7ff;
+    }
+
+    .gift-reward-box {
+      display: none;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.3), rgba(0, 229, 255, 0.14));
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      text-align: center;
+      animation: giftPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gift-reward-box.unlocked {
+      display: block;
+    }
+    @keyframes giftPop {
+      from { opacity: 0; transform: scale(0.86) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .gift-icons {
+      font-size: 2.5rem;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+      animation: bounceGift 1.8s ease-in-out infinite;
+    }
+    @keyframes bounceGift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .aim-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .aim-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    /* Toast & Floating Click Popups */
+    #toast-container {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 500px);
+    }
+
+    .toast {
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(5, 14, 36, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 22px rgba(0, 229, 255, 0.26);
+      color: #f0f9ff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      animation: toastPop 0.35s cubic-bezier(0.22, 1, 0.36, 1), toastOut 0.4s ease 3.1s forwards;
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    }
+
+    .click-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 76;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #7dd3fc;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.85);
+      animation: floatUpFade 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: nowrap;
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      100% { opacity: 0; transform: translate(-50%, -68px) scale(1.15); }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 26px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Glows & Canvases -->
+  <div class="aurora-orb aurora-1"></div>
+  <div class="aurora-orb aurora-2"></div>
+  <div class="aurora-orb aurora-3"></div>
+  <canvas id="starCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Live Butterflies Layer -->
+  <div id="butterfly-layer"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container"></div>
+
+  <!-- ================= PASSCODE LOCK SCREEN ================= -->
+  <section id="lock-screen">
+    <div class="glass-card lock-vault">
+      <div class="lock-emblem" id="lock-emblem">🦋</div>
+      <div class="lock-badge">✨ Private Vault • Payal 💙</div>
+      <h1 class="lock-title">Hello, Payal</h1>
+      <p class="lock-subtitle">Enter the secret 4-digit passcode created exclusively for <strong>Payal</strong> to open your midnight blue universe.</p>
+
+      <div class="dots-row" id="dots-row">
+        <div class="code-dot" id="dot-0"></div>
+        <div class="code-dot" id="dot-1"></div>
+        <div class="code-dot" id="dot-2"></div>
+        <div class="code-dot" id="dot-3"></div>
+      </div>
+
+      <div class="voice-feedback" id="voice-feedback">
+        <span>🎙️ Tap the digits, Payal — every tap speaks &amp; sings for you!</span>
+      </div>
+
+      <div class="keypad">
+        <button class="key-btn" data-key="1">1<span class="sub">✨</span></button>
+        <button class="key-btn" data-key="2">2<span class="sub">ABC</span></button>
+        <button class="key-btn" data-key="3">3<span class="sub">DEF</span></button>
+        <button class="key-btn" data-key="4">4<span class="sub">GHI</span></button>
+        <button class="key-btn" data-key="5">5<span class="sub">JKL</span></button>
+        <button class="key-btn" data-key="6">6<span class="sub">MNO</span></button>
+        <button class="key-btn" data-key="7">7<span class="sub">PQRS</span></button>
+        <button class="key-btn" data-key="8">8<span class="sub">TUV</span></button>
+        <button class="key-btn" data-key="9">9<span class="sub">WXYZ</span></button>
+        <button class="key-btn action-key" id="clear-btn">CLR</button>
+        <button class="key-btn" data-key="0">0<span class="sub">🦋</span></button>
+        <button class="key-btn action-key" id="back-btn">⌫</button>
+      </div>
+
+      <p class="lock-hint">Only Payal's true secret code unlocks this sanctuary 💙🦋</p>
+    </div>
+  </section>
+
+  <!-- ================= BENGALI BEAUTY CELEBRATION PORTAL ================= -->
+  <div id="bengali-portal">
+    <div class="glass-card portal-card">
+      <div class="lock-badge">💙 Unlocked Exclusively For Payal 🦋</div>
+      <h2 style="font-size: 1.75rem; color: #e0f2fe;">স্বাগতম, Payal ✨</h2>
+      <p class="bengali-script" id="portal-bengali-text">
+        "পায়েল, তোমার হাসি যেন নীল আকাশের সবচেয়ে উজ্জ্বল চাঁদ; তোমার চোখের মায়ায় পুরো পৃথিবী আজ থমকে দাঁড়ায় — তুমি সত্যিই অনন্যা!"
+      </p>
+      <p class="bengali-meaning" id="portal-english-meaning">
+        “Payal, your smile is like the brightest moon in a midnight blue sky; the whole world pauses in the magic of your eyes — you are truly one of a kind!”
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" id="enter-universe-btn">
+          <span>Enter Payal's Sanctuary</span> 🦋✨
+        </button>
+        <button class="btn-glass" id="replay-portal-voice">
+          <span>🎙️ Hear Bengali Praise Again</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN INTERACTIVE WEBSITE ================= -->
+  <div id="main-site">
+    <!-- Floating Dynamic Island -->
+    <nav class="dynamic-island">
+      <div class="island-brand">
+        <span class="pulse-dot"></span>
+        <span>Payal's Sanctuary 🦋</span>
+      </div>
+      <button class="pill-btn" id="music-toggle-btn">
+        <span class="eq-bars" id="eq-bars"><span></span><span></span><span></span></span>
+        <span id="music-label">Bengali Raag: ON</span>
+      </button>
+      <button class="pill-btn" id="butterfly-counter-btn">
+        🦋 <span id="bf-count">0</span> Charmed by Payal
+      </button>
+      <button class="pill-btn" id="shower-btn">
+        ✨ Shower Payal
+      </button>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="glass-card hero">
+      <div class="hero-tag">✨ MIDNIGHT SAPPHIRE SANCTUARY • FOR PAYAL 💙</div>
+      <h1 class="hero-title">You Are Pure Magic, Payal 🦋</h1>
+      <p class="hero-desc">
+        Welcome to your 2026 midnight-blue universe, <strong>Payal</strong>. Every glowing butterfly, Bengali instrumental note, starry wish, and even the archery gift challenge below responds directly to you — because a best friend like <strong>Payal</strong> deserves something unforgettable.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="hero-praise-btn">
+          <span>🎙️ Praise Payal in Bengali</span> 💫
+        </button>
+        <button class="btn-glass" id="spawn-butterflies-btn">
+          <span>🦋 Summon Butterflies for Payal</span>
+        </button>
+        <button class="btn-glass" id="hero-pickup-btn">
+          <span>💙 Hear a Payal Pickup Line</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Interactive Bento Grid -->
+    <main class="bento-grid">
+      <!-- Bengali Beauty & Shayari Card -->
+      <section class="glass-card bento-card col-span-7">
+        <div class="card-header">
+          <h2 class="card-title">🌙 Bengali Tribute for Payal</h2>
+          <span class="card-chip">Voice + Poetry</span>
+        </div>
+        <div class="quote-display">
+          <p class="bengali-script" id="card-bengali" style="font-size: 1.32rem; margin: 0 0 10px;">
+            "পায়েল, তোমার মিষ্টি হাসিতে যেন শরতের নীল আকাশও রঙিন হয়ে ওঠে, আর তোমার উপস্থিতিই আমার জীবনের সবচেয়ে সুন্দর উপহার।"
+          </p>
+          <p style="color: #94b3d8; font-size: 0.94rem; line-height: 1.5;" id="card-translation">
+            “Payal, your sweet smile turns even the autumn blue sky vibrant, and your presence is the most beautiful gift in my life.”
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button class="btn-primary" id="next-bengali-btn" style="padding: 11px 20px; font-size: 0.9rem;">
+            ✨ Next Bengali Praise for Payal
+          </button>
+          <button class="btn-glass" id="speak-bengali-btn" style="padding: 11px 18px; font-size: 0.9rem;">
+            🔊 Speak to Payal
+          </button>
+        </div>
+      </section>
+
+      <!-- Interactive Friendship Traits -->
+      <section class="glass-card bento-card col-span-5">
+        <div class="card-header">
+          <h2 class="card-title">💎 Why Payal Shines</h2>
+          <span class="card-chip">Tap Each Tile</span>
+        </div>
+        <div class="traits-grid">
+          <button class="trait-tile" data-msg="Payal, your smile lights up the darkest blue night in half a second! 😍">
+            <span class="trait-emoji">✨</span>
+            <div class="trait-label">Payal's Radiance</div>
+            <div class="trait-msg">Tap to reveal...</div>
+          </button>
+          <button class="trait-tile" data-msg="Nobody understands both silence and laughter like you, Payal. Bestie forever! 🦋">
+            <span class="trait-emoji">🦋</span>
+            <div class="trait-label">Payal's Soul</div>
+            <div class="trait-msg">Tap to reveal...</div>
+          </button>
+          <button class="trait-tile" data-msg="Payal, your eyes literally outshine midnight sapphire neon! 💙">
+            <span class="trait-emoji">🌙</span>
+            <div class="trait-label">Payal's Aura</div>
+            <div class="trait-msg">Tap to reveal...</div>
+          </button>
+          <button class="trait-tile" data-msg="Infinite loyalty, pure grace, iconic energy — that's our Payal! 👑">
+            <span class="trait-emoji">👑</span>
+            <div class="trait-label">Payal's Vibe</div>
+            <div class="trait-msg">Tap to reveal...</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Starry Wish Sky Canvas -->
+      <section class="glass-card bento-card col-span-6">
+        <div class="card-header">
+          <h2 class="card-title">🌌 Payal's Midnight Wish Sky</h2>
+          <span class="card-chip">Tap Anywhere Inside</span>
+        </div>
+        <div class="wish-sky" id="wish-sky">
+          <div class="wish-sky-hint">
+            ✨ Tap anywhere in this midnight blue sky to release glowing wish lanterns &amp; butterflies for <strong>Payal</strong> 🦋🏮
+          </div>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);" id="wish-counter-text">
+          Wishes launched for Payal: <strong>0</strong> 💫
+        </p>
+      </section>
+
+      <!-- Secret Envelope & Emoji Mood Burst -->
+      <section class="glass-card bento-card col-span-6">
+        <div class="card-header">
+          <h2 class="card-title">💌 Secret Note for Payal</h2>
+          <span class="card-chip">Tap to Unseal</span>
+        </div>
+        <div class="envelope-box" id="secret-envelope">
+          <div style="font-size: 2rem; margin-bottom: 6px;" id="seal-icon">💠🔒</div>
+          <div style="font-weight: 600; color: #bae6fd;" id="seal-title">
+            Tap to open Payal's Sapphire Friendship Seal
+          </div>
+          <div class="letter-content">
+            Dear <strong>Payal</strong>,<br><br>
+            No matter how fast time flies through 2026 and beyond, having you as my best friend is my favorite part of life. Thank you for every genuine smile, every unforgettable conversation, and for simply being unmistakably <strong>Payal</strong>. Keep glowing brighter than every star in this midnight sky! 💙🦋
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <div style="font-size: 0.88rem; color: #94b3d8; margin-bottom: 6px;">Tap any emoji to send a harmonic burst to Payal:</div>
+          <div class="emoji-dock">
+            <button class="emoji-pill" data-emoji="🦋" data-line="Blue butterfly magic fluttering to Payal!">🦋 Butterfly</button>
+            <button class="emoji-pill" data-emoji="💙" data-line="Pure midnight-blue love for Payal!">💙 Heart</button>
+            <button class="emoji-pill" data-emoji="🌸" data-line="Soft blooming joy for Payal!">🌸 Blossom</button>
+            <button class="emoji-pill" data-emoji="✨" data-line="Stardust crown for Queen Payal!">✨ Stardust</button>
+            <button class="emoji-pill" data-emoji="🌙" data-line="Moonlight serenity for Payal!">🌙 Moonlight</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payal Glow Meter -->
+      <section class="glass-card bento-card col-span-12" style="text-align: center;">
+        <div class="card-header" style="justify-content: center;">
+          <h2 class="card-title">🌟 Payal's Beauty &amp; Friendship Glow Meter</h2>
+          <span class="card-chip">Tap Stars for Payal</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">Tap the stars below to measure how bright <strong>Payal</strong> shines today ✨</p>
+        <div class="star-meter" id="star-meter">
+          <button class="glow-star" data-idx="1" data-msg="1 Star? Impossible — Payal is already glowing brighter than the whole room! ✨">⭐</button>
+          <button class="glow-star" data-idx="2" data-msg="Double sparkle for Payal — twice the charm, twice the magic! 🦋">⭐</button>
+          <button class="glow-star" data-idx="3" data-msg="Triple radiance! Even midnight stars are jealous of Payal! 🌙">⭐</button>
+          <button class="glow-star" data-idx="4" data-msg="4/5? Almost! Payal's beauty doesn't stop below infinity! 💙">⭐</button>
+          <button class="glow-star" data-idx="5" data-msg="1000/5 OVERLOAD! Queen Payal broke the glow meter with pure elegance! 👑🦋💙">⭐</button>
+        </div>
+        <p id="meter-status" style="color: #7dd3fc; font-weight: 500; font-size: 0.95rem;">
+          Waiting for Payal's touch... 🦋
+        </p>
+      </section>
+
+      <!-- MINI ARCHERY GAME AT THE END -->
+      <section class="glass-card bento-card col-span-12" id="archery-section">
+        <div class="card-header">
+          <h2 class="card-title">🏹 Payal's Bullseye Gift Challenge</h2>
+          <span class="card-chip">Perfect Hit = Teddy + Chocolates + Voice Note 🧸🍫</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 16px;">
+          Aim at the glowing center heart for <strong>Payal</strong>! Hold on the arena (or hold the <strong>Shoot Arrow</strong> button) to draw your bow and release when aligned with the bullseye.
+        </p>
+
+        <div class="archery-wrap">
+          <div class="archery-stage">
+            <canvas id="archeryCanvas"></canvas>
+          </div>
+
+          <div class="archery-panel">
+            <div class="archery-status" id="archery-status">
+              <span>🏹 Aim &amp; hit the center bullseye to unlock a special surprise gift for <strong>Payal</strong>!</span>
+            </div>
+
+            <!-- Unlocked on Perfect Hit -->
+            <div class="gift-reward-box" id="gift-reward-box">
+              <div class="gift-icons">🧸🍫🍬💙</div>
+              <div style="font-weight: 700; font-size: 1.05rem; color: #e0f7ff; margin-bottom: 6px;">
+                BULLSEYE FOR PAYAL! 🎉
+              </div>
+              <p style="font-size: 0.88rem; color: #bae6fd; margin-bottom: 12px; line-height: 1.45;">
+                Here is a cuddly <strong>Teddy Bear 🧸</strong>, sweet <strong>Chocolates 🍫</strong>, and a heartfelt <em>"Missing You"</em> voice note just for you, <strong>Payal</strong>!
+              </p>
+              <button class="btn-primary" id="replay-missing-btn" style="padding: 9px 18px; font-size: 0.86rem; width: 100%; justify-content: center;">
+                🎙️ Replay "Missing You, Payal" Voice Note
+              </button>
+            </div>
+
+            <div class="controls-row">
+              <div class="aim-slider-row">
+                <span>Aim Angle:</span>
+                <input type="range" id="aim-slider" min="-35" max="35" value="0" />
+              </div>
+              <button class="btn-primary" id="shoot-btn" style="width: 100%; justify-content: center;">
+                🏹 Hold &amp; Release to Shoot for Payal
+              </button>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+                <span>Arrows Fired by Payal: <strong id="arrows-fired">0</strong></span>
+                <span>Perfect Hits: <strong id="perfect-hits">0</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-card footer">
+      <p style="margin-bottom: 14px; color: #cbd5e1;">
+        Crafted with infinite midnight-blue stardust &amp; Bengali melodies exclusively for <strong style="color:#38bdf8;">Payal</strong> 🦋💙
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" id="hug-btn" style="padding: 11px 22px; font-size: 0.92rem;">
+          🤗 Send a Virtual Hug, Payal
+        </button>
+        <button class="btn-glass" id="relock-btn" style="padding: 11px 18px; font-size: 0.92rem;">
+          🔐 Lock Sanctuary Again
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO ENGINE: HARMONIC CLICK + BENGALI RAAG INSTRUMENTAL
+       ========================================================================= */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.musicGain = null;
+        this.delayNode = null;
+        this.isMusicPlaying = false;
+        this.loopTimer = null;
+        this.droneStarted = false;
+        // Raag Bhupali / Yaman inspired Bengali soothing scale (D Major Pentatonic)
+        this.scale = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99];
+        this.melodyPattern = [0, 2, 3, 4, 5, 4, 3, 2, 1, 2, 3, 5, 6, 5, 4, 2];
+        this.step = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.85;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.musicGain = this.ctx.createGain();
+          this.musicGain.gain.value = 0.0;
+          this.musicGain.connect(this.masterGain);
+
+          this.delayNode = this.ctx.createDelay();
+          this.delayNode.delayTime.value = 0.36;
+          const feedback = this.ctx.createGain();
+          feedback.gain.value = 0.32;
+          const delayFilter = this.ctx.createBiquadFilter();
+          delayFilter.type = 'lowpass';
+          delayFilter.frequency.value = 1600;
+
+          this.delayNode.connect(delayFilter);
+          delayFilter.connect(feedback);
+          feedback.connect(this.delayNode);
+          delayFilter.connect(this.musicGain);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playClick(pitchIndex = 0) {
+        this.init();
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        const baseFreq = 760 + ((pitchIndex % 8) * 48);
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(270, now + 0.042);
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.055);
+
+        // Matched Bengali Raag harmonic droplet
+        const chime = this.ctx.createOscillator();
+        const chimeGain = this.ctx.createGain();
+        chime.type = 'triangle';
+        const note = this.scale[Math.abs(pitchIndex) % this.scale.length] * 2;
+        chime.frequency.setValueAtTime(note, now);
+        chimeGain.gain.setValueAtTime(0.045, now);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        chime.connect(chimeGain);
+        chimeGain.connect(this.masterGain);
+        chime.start(now);
+        chime.stop(now + 0.16);
+      }
+
+      playErrorTone() {
+        this.init();
+        const now = this.ctx.currentTime;
+        [330, 261.63].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.11, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.18);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.2);
+        });
+      }
+
+      playUnlockChord() {
+        this.init();
+        const now = this.ctx.currentTime;
+        [293.66, 369.99, 440.00, 587.33, 739.99, 880.00].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.075);
+          gain.gain.setValueAtTime(0.001, now + i * 0.075);
+          gain.gain.linearRampToValueAtTime(0.15, now + i * 0.075 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 1.45);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now + i * 0.075);
+          osc.stop(now + i * 0.075 + 1.5);
+        });
+      }
+
+      playBowRelease() {
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      startBengaliInstrumental() {
+        this.init();
+        if (this.isMusicPlaying) return;
+        this.isMusicPlaying = true;
+        const now = this.ctx.currentTime;
+        this.musicGain.gain.cancelScheduledValues(now);
+        this.musicGain.gain.setValueAtTime(this.musicGain.gain.value, now);
+        this.musicGain.gain.linearRampToValueAtTime(0.42, now + 1.6);
+
+        if (!this.droneStarted) {
+          this.startTanpuraDrone();
+          this.droneStarted = true;
+        }
+        this.scheduleMelodies();
+      }
+
+      stopBengaliInstrumental() {
+        if (!this.ctx || !this.isMusicPlaying) return;
+        this.isMusicPlaying = false;
+        const now = this.ctx.currentTime;
+        this.musicGain.gain.cancelScheduledValues(now);
+        this.musicGain.gain.linearRampToValueAtTime(0.0001, now + 0.8);
+        clearTimeout(this.loopTimer);
+      }
+
+      toggleMusic() {
+        if (this.isMusicPlaying) {
+          this.stopBengaliInstrumental();
+        } else {
+          this.startBengaliInstrumental();
+        }
+        return this.isMusicPlaying;
+      }
+
+      startTanpuraDrone() {
+        const droneFreqs = [146.83, 220.00, 293.66];
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 520;
+        filter.connect(this.musicGain);
+
+        droneFreqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const oscGain = this.ctx.createGain();
+          osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.value = f;
+          oscGain.gain.value = idx === 0 ? 0.05 : 0.036;
+
+          const lfo = this.ctx.createOscillator();
+          const lfoGain = this.ctx.createGain();
+          lfo.frequency.value = 0.22 + idx * 0.08;
+          lfoGain.gain.value = 0.022;
+          lfo.connect(lfoGain);
+          lfoGain.connect(oscGain.gain);
+
+          osc.connect(oscGain);
+          oscGain.connect(filter);
+          osc.start();
+          lfo.start();
+        });
+      }
+
+      playSantoorNote(freq, duration = 2.2, vol = 0.13) {
+        if (!this.isMusicPlaying) return;
+        const now = this.ctx.currentTime;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2400, now);
+        filter.frequency.exponentialRampToValueAtTime(550, now + duration);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.musicGain);
+        gain.connect(this.delayNode);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.05);
+        osc2.stop(now + duration + 0.05);
+      }
+
+      playBansuriNote(freq, duration = 2.6) {
+        if (!this.isMusicPlaying) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const vib = this.ctx.createOscillator();
+        const vibGain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * 0.96, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.25);
+
+        vib.frequency.value = 4.8;
+        vibGain.gain.value = 2.5;
+        vib.connect(vibGain);
+        vibGain.connect(osc.frequency);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.55);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.musicGain);
+        gain.connect(this.delayNode);
+        osc.start(now);
+        vib.start(now);
+        osc.stop(now + duration + 0.05);
+        vib.stop(now + duration + 0.05);
+      }
+
+      scheduleMelodies() {
+        if (!this.isMusicPlaying) return;
+        const idx = this.melodyPattern[this.step % this.melodyPattern.length];
+        const freq = this.scale[idx];
+        this.playSantoorNote(freq, 2.3, 0.13);
+
+        if (this.step % 4 === 0) {
+          const fluteFreq = this.scale[(idx + 2) % this.scale.length];
+          setTimeout(() => this.playBansuriNote(fluteFreq, 2.8), 320);
+        }
+
+        this.step++;
+        const nextDelay = (this.step % 4 === 0) ? 1150 : 680;
+        this.loopTimer = setTimeout(() => this.scheduleMelodies(), nextDelay);
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /* =========================================================================
+       2. SOFT REALISTIC FEMALE VOICE ENGINE (PICKUP LINES + BENGALI + MISSING YOU)
+       ========================================================================= */
+    let cachedVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickBestSoftFemaleVoice(preferBengali = false) {
+      if (!cachedVoices.length) loadVoices();
+      if (preferBengali) {
+        const bnFemale = cachedVoices.find(v =>
+          v.lang.toLowerCase().startsWith('bn') &&
+          /female|tanisha|bashkar|google|microsoft|zira|heera|kalpana/i.test(v.name)
+        ) || cachedVoices.find(v => v.lang.toLowerCase().startsWith('bn'));
+        if (bnFemale) return { voice: bnFemale, hasBengali: true };
+      }
+
+      const femaleKeywords = [
+        'google uk english female', 'google us english', 'google हिन्दी',
+        'samantha', 'karen', 'victoria', 'zira', 'hazel', 'heera', 'veena',
+        'neerja', 'aria', 'jenny', 'natasha', 'female', 'woman'
+      ];
+      for (const kw of femaleKeywords) {
+        const match = cachedVoices.find(v => v.name.toLowerCase().includes(kw));
+        if (match) return { voice: match, hasBengali: false };
+      }
+      const enIn = cachedVoices.find(v => v.lang.toLowerCase().includes('en-in')) ||
+                   cachedVoices.find(v => v.lang.toLowerCase().startsWith('en'));
+      return { voice: enIn || cachedVoices[0] || null, hasBengali: false };
+    }
+
+    function speakSoftVoice(text, { isBengali = false, phoneticFallback = '', rate = null } = {}) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const { voice, hasBengali } = pickBestSoftFemaleVoice(isBengali);
+        const spokenText = (isBengali && !hasBengali && phoneticFallback) ? phoneticFallback : text;
+        const utter = new SpeechSynthesisUtterance(spokenText);
+        if (voice) utter.voice = voice;
+        utter.lang = (isBengali && hasBengali) ? voice.lang : (voice?.lang || 'en-IN');
+        utter.pitch = 1.15;
+        utter.rate = rate ?? (isBengali ? 0.88 : 0.93);
+        utter.volume = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       3. DATA FOR PAYAL (ZERO-HINT PICKUP LINES + BENGALI PRAISES + MISSING YOU)
+       ========================================================================= */
+    const wrongPasscodeLines = [
+      "Wrong passcode, Payal! Looks like even this lock is playing hard to get just to watch Payal smile a little longer.",
+      "Access paused, Payal! No secret four-digit vault could ever resist a charm like Payal's for long. Try another magic combo!",
+      "Oops, not the right passcode, gorgeous! Honestly Payal, the only password this heart recognizes is your name.",
+      "Still locked, Payal! Maybe the keypad forgot the code because Payal's beauty completely distracted it.",
+      "Nice try, Payal! Even a thousand wrong passcodes wouldn't stop this midnight sky from waiting just for Payal."
+    ];
+    let wrongLineIndex = 0;
+
+    const bengaliPraises = [
+      {
+        bn: "পায়েল, তোমার হাসি যেন নীল আকাশের সবচেয়ে উজ্জ্বল চাঁদ; তোমার চোখের মায়ায় পুরো পৃথিবী আজ থমকে দাঁড়ায় — তুমি সত্যিই অনন্যা!",
+        phonetic: "Payel, tomar hashi jeno neel akasher shobcheye ujjwol chand; tomar chokher mayay puro prithibi aaj thomke daray — tumi shottiyee ononnya!",
+        en: "“Payal, your smile is like the brightest moon in a midnight blue sky; the whole world pauses in the magic of your eyes — you are truly one of a kind!”"
+      },
+      {
+        bn: "পায়েল, তোমার মিষ্টি হাসিতে যেন শরতের নীল আকাশও রঙিন হয়ে ওঠে, আর তোমার উপস্থিতিই আমার জীবনের সবচেয়ে সুন্দর উপহার।",
+        phonetic: "Payel, tomar mishti hashite jeno shoroter neel akasho rongeen hoye othe, aar tomar uposthitiy amar jiboner shobcheye shundor upohar.",
+        en: "“Payal, your sweet smile makes even the autumn blue sky glow, and your presence is the loveliest gift of my life.”"
+      },
+      {
+        bn: "পায়েল, তোমাকে দেখলে মনে হয় কবিতার সব সুন্দর শব্দ শুধু তোমার সৌন্দর্যের জন্যই লেখা হয়েছে।",
+        phonetic: "Payel, tomake dekhle mone hoy kobitar shob shundor shobdo shudhu tomar shoundorjer jonnoi lekha hoyeche.",
+        en: "“Payal, looking at you makes it feel like every beautiful word of poetry was written solely to describe your grace.”"
+      },
+      {
+        bn: "পায়েল, রাতের আকাশে যত তারাই থাকুক না কেন, তোমার মনের আলোর কাছে সবকিছুই ম্লান হয়ে যায়।",
+        phonetic: "Payel, rater akashe joto tarai thakuk na keno, tomar moner alor kachhe shobkichhui mlaan hoye jay.",
+        en: "“Payal, no matter how many stars fill the night sky, everything dims before the light of your heart.”"
+      }
+    ];
+    let currentBengaliIdx = 0;
+
+    const missingYouVoiceLine = "Hey Payal... bullseye! Here is a cuddly teddy bear and sweet chocolates just for you. I just wanted to say I am missing you so much, Payal. Every day feels brighter whenever you are around. Keep smiling, Payal!";
+
+    /* =========================================================================
+       4. PASSCODE LOCK LOGIC (PASSCODE: 0210 — ZERO HINTS)
+       ========================================================================= */
+    const TARGET_CODE = "0210";
+    let enteredCode = "";
+    let lockBusy = false;
+
+    const lockScreen = document.getElementById('lock-screen');
+    const lockEmblem = document.getElementById('lock-emblem');
+    const dotsRow = document.getElementById('dots-row');
+    const voiceFeedback = document.getElementById('voice-feedback');
+    const bengaliPortal = document.getElementById('bengali-portal');
+    const mainSite = document.getElementById('main-site');
+
+    function updateDots(state = '') {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        dot.className = 'code-dot';
+        if (i < enteredCode.length) dot.classList.add('filled');
+        if (state) dot.classList.add(state);
+      }
+    }
+
+    function handleDigit(digit) {
+      if (lockBusy || enteredCode.length >= 4) return;
+      sound.playClick(parseInt(digit, 10));
+      enteredCode += digit;
+      updateDots();
+
+      if (!sound.isMusicPlaying && !sound.droneStarted) {
+        sound.startBengaliInstrumental();
+      }
+
+      if (enteredCode.length === 4) {
+        lockBusy = true;
+        if (enteredCode === TARGET_CODE) {
+          handleCorrectPasscode();
+        } else {
+          handleWrongPasscode();
+        }
+      }
+    }
+
+    function handleWrongPasscode() {
+      sound.playErrorTone();
+      updateDots('error');
+      dotsRow.classList.add('shake');
+
+      const line = wrongPasscodeLines[wrongLineIndex % wrongPasscodeLines.length];
+      wrongLineIndex++;
+
+      voiceFeedback.className = 'voice-feedback error-msg';
+      voiceFeedback.innerHTML = `<span>💋 <em>"${line}"</em></span>`;
+      speakSoftVoice(line);
+      showToast(`Not quite, Payal! Listen closely 😉💙`);
+
+      setTimeout(() => {
+        dotsRow.classList.remove('shake');
+        enteredCode = "";
+        updateDots();
+        lockBusy = false;
+      }, 950);
+    }
+
+    function handleCorrectPasscode() {
+      updateDots('success');
+      lockEmblem.textContent = '✨';
+      lockEmblem.classList.add('unlocking');
+      sound.playUnlockChord();
+      if (!sound.isMusicPlaying) sound.startBengaliInstrumental();
+
+      const praise = bengaliPraises[0];
+      voiceFeedback.className = 'voice-feedback success-msg';
+      voiceFeedback.innerHTML = `<span>🦋 <strong>Welcome, Payal!</strong> Unlocking your Bengali praise...</span>`;
+
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 46);
+      launchButterflies(6);
+
+      setTimeout(() => {
+        lockScreen.classList.add('unlocked');
+        bengaliPortal.classList.add('active');
+        speakSoftVoice(praise.bn, { isBengali: true, phoneticFallback: praise.phonetic });
+      }, 620);
+    }
+
+    document.querySelectorAll('.key-btn[data-key]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        spawnFloatingLabel(e.clientX, e.clientY, `✨ Payal`);
+        handleDigit(btn.dataset.key);
+      });
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', (e) => {
+      if (lockBusy) return;
+      sound.playClick(1);
+      enteredCode = "";
+      updateDots();
+      voiceFeedback.className = 'voice-feedback';
+      voiceFeedback.innerHTML = `<span>🦋 Ready for your digits, Payal!</span>`;
+      spawnFloatingLabel(e.clientX, e.clientY, `Cleared for Payal`);
+    });
+
+    document.getElementById('back-btn').addEventListener('click', () => {
+      if (lockBusy || !enteredCode.length) return;
+      sound.playClick(2);
+      enteredCode = enteredCode.slice(0, -1);
+      updateDots();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (lockScreen.classList.contains('unlocked')) return;
+      if (/^[0-9]$/.test(e.key)) handleDigit(e.key);
+      if (e.key === 'Backspace') {
+        sound.playClick(2);
+        enteredCode = enteredCode.slice(0, -1);
+        updateDots();
+      }
+    });
+
+    document.getElementById('replay-portal-voice').addEventListener('click', () => {
+      sound.playClick(4);
+      const praise = bengaliPraises[0];
+      speakSoftVoice(praise.bn, { isBengali: true, phoneticFallback: praise.phonetic });
+      showToast(`Praising Payal's beauty in Bengali 🎙️💙`);
+    });
+
+    document.getElementById('enter-universe-btn').addEventListener('click', (e) => {
+      sound.playClick(6);
+      sound.playUnlockChord();
+      bengaliPortal.classList.remove('active');
+      mainSite.classList.add('visible');
+      spawnBurst(e.clientX, e.clientY, 35);
+      launchButterflies(8);
+      showToast(`Welcome to your sanctuary, Payal! 🦋✨`);
+      resizeArcheryCanvas();
+    });
+
+    /* =========================================================================
+       5. INTERACTIVE BUTTERFLIES ENGINE
+       ========================================================================= */
+    const butterflyLayer = document.getElementById('butterfly-layer');
+    const butterflies = [];
+    let charmedCount = 0;
+
+    const butterflyCompliments = [
+      "🦋 That butterfly fluttered just for Payal!",
+      "💙 Even butterflies adore Payal's vibe!",
+      "✨ Payal's magic attracts blue stardust!",
+      "🌸 Sending a sweet wish to Payal!",
+      "💫 Queen Payal charmed another butterfly!"
+    ];
+
+    function createButterflySVG(id) {
+      return `
+        <svg viewBox="0 0 64 64" width="100%" height="100%">
+          <defs>
+            <linearGradient id="bfGrad${id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00e5ff"/>
+              <stop offset="55%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <g class="wing-left">
+            <path d="M31 32 C18 8, 2 14, 7 31 C11 40, 22 39, 31 35 Z" fill="url(#bfGrad${id})" stroke="#bae6fd" stroke-width="1.2"/>
+            <path d="M31 35 C20 39, 10 52, 20 55 C26 56, 30 46, 31 37 Z" fill="url(#bfGrad${id})" opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+          </g>
+          <g class="wing-right">
+            <path d="M33 32 C46 8, 62 14, 57 31 C53 40, 42 39, 33 35 Z" fill="url(#bfGrad${id})" stroke="#bae6fd" stroke-width="1.2"/>
+            <path d="M33 35 C44 39, 54 52, 44 55 C38 56, 34 46, 33 37 Z" fill="url(#bfGrad${id})" opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+          </g>
+          <rect x="30.5" y="21" width="3" height="22" rx="1.5" fill="#e0f2fe"/>
+        </svg>`;
+    }
+
+    function spawnSingleButterfly(startX, startY) {
+      if (butterflies.length > 22) {
+        const oldest = butterflies.shift();
+        oldest.el.remove();
+      }
+      const el = document.createElement('div');
+      el.className = 'butterfly';
+      const size = 34 + Math.random() * 20;
+      el.style.width = `${size}px`;
+      el.style.height = `${size}px`;
+      el.innerHTML = createButterflySVG(Math.floor(Math.random() * 100000));
+
+      const bf = {
+        el,
+        x: startX ?? Math.random() * window.innerWidth,
+        y: startY ?? Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: (Math.random() - 0.5) * 1.6,
+        angle: Math.random() * Math.PI * 2
+      };
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.playClick(7);
+        charmedCount++;
+        document.getElementById('bf-count').textContent = charmedCount;
+        spawnBurst(e.clientX, e.clientY, 22);
+        const msg = butterflyCompliments[charmedCount % butterflyCompliments.length];
+        spawnFloatingLabel(e.clientX, e.clientY, `🦋 Payal +1`);
+        showToast(msg);
+        bf.vx = (Math.random() - 0.5) * 8;
+        bf.vy = -3 - Math.random() * 3;
+      });
+
+      butterflyLayer.appendChild(el);
+      butterflies.push(bf);
+    }
+
+    function launchButterflies(count = 5) {
+      for (let i = 0; i < count; i++) {
+        spawnSingleButterfly(
+          window.innerWidth * (0.15 + Math.random() * 0.7),
+          window.innerHeight * (0.2 + Math.random() * 0.6)
+        );
+      }
+    }
+
+    function animateButterflies() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (const bf of butterflies) {
+        bf.angle += 0.035;
+        bf.vx += Math.cos(bf.angle) * 0.04;
+        bf.vy += Math.sin(bf.angle * 1.3) * 0.04;
+        const speed = Math.hypot(bf.vx, bf.vy);
+        if (speed > 2.4) {
+          bf.vx *= 0.94;
+          bf.vy *= 0.94;
+        }
+        bf.x += bf.vx;
+        bf.y += bf.vy;
+
+        if (bf.x < -40) bf.x = w + 30;
+        if (bf.x > w + 40) bf.x = -30;
+        if (bf.y < -40) bf.y = h + 30;
+        if (bf.y > h + 40) bf.y = -30;
+
+        const rot = Math.atan2(bf.vy, bf.vx) * (180 / Math.PI) + 90;
+        bf.el.style.left = `${bf.x}px`;
+        bf.el.style.top = `${bf.y}px`;
+        bf.el.style.transform = `translate(-50%, -50%) rotate(${rot * 0.35}deg)`;
+      }
+      requestAnimationFrame(animateButterflies);
+    }
+    launchButterflies(9);
+    animateButterflies();
+
+    /* =========================================================================
+       6. STARFIELD + STARDUST BURST + SPOTLIGHT CARDS
+       ========================================================================= */
+    const starCanvas = document.getElementById('starCanvas');
+    const starCtx = starCanvas.getContext('2d');
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+
+    let stars = [];
+    let particles = [];
+
+    function resizeCanvases() {
+      starCanvas.width = fxCanvas.width = window.innerWidth;
+      starCanvas.height = fxCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 115 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.7 + 0.3,
+        alpha: Math.random(),
+        delta: (Math.random() * 0.02 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+      }));
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    function spawnBurst(x, y, count = 18) {
+      const colors = ['#00e5ff', '#38bdf8', '#60a5fa', '#ffffff', '#2563eb'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.4 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 1.8 + Math.random() * 3.2,
+          life: 1,
+          decay: 0.018 + Math.random() * 0.02,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function renderCanvases() {
+      starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      for (const s of stars) {
+        s.alpha += s.delta;
+        if (s.alpha <= 0.1 || s.alpha >= 1) s.delta *= -1;
+        starCtx.beginPath();
+        starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        starCtx.fillStyle = `rgba(186, 230, 253, ${s.alpha})`;
+        starCtx.fill();
+      }
+
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(renderCanvases);
+    }
+    renderCanvases();
+
+    let lastTrail = 0;
+    window.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastTrail > 45) {
+        lastTrail = now;
+        particles.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          size: 1.8,
+          life: 0.75,
+          decay: 0.035,
+          color: '#38bdf8'
+        });
+      }
+    });
+
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Background click stardust echo
+    document.body.addEventListener('click', (e) => {
+      if (e.target === document.body || e.target.id === 'main-site') {
+        sound.playClick(2);
+        spawnBurst(e.clientX, e.clientY, 12);
+        spawnFloatingLabel(e.clientX, e.clientY, `💙 Payal ✨`);
+      }
+    });
+
+    /* =========================================================================
+       7. MAIN SITE INTERACTIONS (PAYAL ON EVERY INTERACTION)
+       ========================================================================= */
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      container.appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    function spawnFloatingLabel(x, y, text) {
+      const el = document.createElement('div');
+      el.className = 'click-float';
+      el.style.left = `${x}px`;
+      el.style.top = `${y - 12}px`;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1250);
+    }
+
+    // Music Toggle
+    const musicBtn = document.getElementById('music-toggle-btn');
+    const musicLabel = document.getElementById('music-label');
+    const eqBars = document.getElementById('eq-bars');
+    musicBtn.addEventListener('click', (e) => {
+      sound.playClick(3);
+      const playing = sound.toggleMusic();
+      musicLabel.textContent = playing ? 'Bengali Raag: ON' : 'Bengali Raag: OFF';
+      eqBars.classList.toggle('paused', !playing);
+      showToast(playing ? 'Bengali instrumental playing for Payal 🎶💙' : 'Music paused for Payal 🌙');
+      spawnFloatingLabel(e.clientX, e.clientY, '🎶 Payal');
+    });
+
+    // Shower Payal
+    document.getElementById('shower-btn').addEventListener('click', (e) => {
+      sound.playUnlockChord();
+      launchButterflies(6);
+      spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.3, 28);
+      spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.3, 28);
+      showToast('Stardust & butterfly shower exclusively for Payal! 🦋💙✨');
+      spawnFloatingLabel(e.clientX, e.clientY, '✨ Payal!');
+    });
+
+    // Butterfly Counter Pill
+    document.getElementById('butterfly-counter-btn').addEventListener('click', (e) => {
+      sound.playClick(5);
+      launchButterflies(2);
+      showToast(`Payal has charmed ${charmedCount} glowing butterflies! Tap any butterfly flying around 🦋`);
+      spawnFloatingLabel(e.clientX, e.clientY, '🦋 For Payal');
+    });
+
+    // Hero Actions
+    document.getElementById('hero-praise-btn').addEventListener('click', (e) => {
+      sound.playClick(5);
+      const p = bengaliPraises[currentBengaliIdx % bengaliPraises.length];
+      speakSoftVoice(p.bn, { isBengali: true, phoneticFallback: p.phonetic });
+      spawnBurst(e.clientX, e.clientY, 24);
+      showToast('Praising Payal in Bengali 🎙️💙');
+    });
+
+    document.getElementById('spawn-butterflies-btn').addEventListener('click', (e) => {
+      sound.playClick(6);
+      launchButterflies(5);
+      spawnBurst(e.clientX, e.clientY, 20);
+      showToast('5 new midnight-blue butterflies summoned for Payal! 🦋');
+    });
+
+    document.getElementById('hero-pickup-btn').addEventListener('click', (e) => {
+      sound.playClick(4);
+      const line = wrongPasscodeLines[wrongLineIndex % wrongPasscodeLines.length];
+      wrongLineIndex++;
+      speakSoftVoice(line);
+      spawnBurst(e.clientX, e.clientY, 18);
+      showToast(`🎙️ "${line}"`);
+    });
+
+    // Bengali Card Next / Speak
+    function renderBengaliCard() {
+      const p = bengaliPraises[currentBengaliIdx % bengaliPraises.length];
+      document.getElementById('card-bengali').textContent = `"${p.bn}"`;
+      document.getElementById('card-translation').textContent = p.en;
+    }
+
+    document.getElementById('next-bengali-btn').addEventListener('click', (e) => {
+      sound.playClick(4);
+      currentBengaliIdx = (currentBengaliIdx + 1) % bengaliPraises.length;
+      renderBengaliCard();
+      spawnBurst(e.clientX, e.clientY, 16);
+      spawnFloatingLabel(e.clientX, e.clientY, '🌙 Payal');
+      showToast('Fresh Bengali poetry revealed for Payal ✨');
+    });
+
+    document.getElementById('speak-bengali-btn').addEventListener('click', (e) => {
+      sound.playClick(5);
+      const p = bengaliPraises[currentBengaliIdx % bengaliPraises.length];
+      speakSoftVoice(p.bn, { isBengali: true, phoneticFallback: p.phonetic });
+      showToast('Speaking Bengali beauty praise for Payal 🎙️💙');
+      spawnFloatingLabel(e.clientX, e.clientY, '🎙️ Payal');
+    });
+
+    // Traits Tiles
+    document.querySelectorAll('.trait-tile').forEach((tile, i) => {
+      tile.addEventListener('click', (e) => {
+        sound.playClick(i + 2);
+        tile.classList.add('revealed');
+        const msg = tile.dataset.msg;
+        tile.querySelector('.trait-msg').textContent = msg;
+        spawnBurst(e.clientX, e.clientY, 18);
+        spawnFloatingLabel(e.clientX, e.clientY, '💎 Payal');
+        showToast(msg);
+      });
+    });
+
+    // Wish Sky
+    let wishCount = 0;
+    const wishSky = document.getElementById('wish-sky');
+    const wishIcons = ['🦋', '🏮', '💫', '💙', '✨'];
+    wishSky.addEventListener('click', (e) => {
+      sound.playClick(6);
+      wishCount++;
+      const rect = wishSky.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const lantern = document.createElement('div');
+      lantern.className = 'lantern';
+      lantern.style.left = `${x}px`;
+      lantern.style.top = `${y}px`;
+      const icon = wishIcons[wishCount % wishIcons.length];
+      lantern.innerHTML = `${icon} <span style="font-size:0.78rem;color:#bae6fd;">Payal</span>`;
+      wishSky.appendChild(lantern);
+      setTimeout(() => lantern.remove(), 4200);
+
+      document.getElementById('wish-counter-text').innerHTML =
+        `Wishes launched for Payal: <strong>${wishCount}</strong> 💫`;
+      spawnBurst(e.clientX, e.clientY, 14);
+      if (wishCount % 3 === 0) {
+        showToast(`Wish #${wishCount} sent into the midnight sky for Payal! 🌌🦋`);
+      }
+    });
+
+    // Secret Envelope
+    const envelope = document.getElementById('secret-envelope');
+    envelope.addEventListener('click', (e) => {
+      sound.playClick(5);
+      const isOpen = envelope.classList.toggle('open');
+      document.getElementById('seal-icon').textContent = isOpen ? '🦋💌' : '💠🔒';
+      document.getElementById('seal-title').textContent = isOpen
+        ? "Payal's Heartfelt Best-Friend Letter (Opened ✨)"
+        : "Tap to open Payal's Sapphire Friendship Seal";
+      spawnBurst(e.clientX, e.clientY, 22);
+      showToast(isOpen ? "Unsealed with love for Payal 💌💙" : "Sealed safely for Payal 🔐");
+    });
+
+    // Emoji Dock
+    document.querySelectorAll('.emoji-pill').forEach((pill, i) => {
+      pill.addEventListener('click', (e) => {
+        sound.playClick(i + 3);
+        const emoji = pill.dataset.emoji;
+        const line = pill.dataset.line;
+        spawnBurst(e.clientX, e.clientY, 24);
+        spawnFloatingLabel(e.clientX, e.clientY, `${emoji} Payal ${emoji}`);
+        showToast(line);
+      });
+    });
+
+    // Glow Meter Stars
+    const starBtns = document.querySelectorAll('.glow-star');
+    starBtns.forEach(star => {
+      star.addEventListener('click', (e) => {
+        const val = parseInt(star.dataset.idx, 10);
+        sound.playClick(val + 1);
+        starBtns.forEach(s => {
+          s.classList.toggle('lit', parseInt(s.dataset.idx, 10) <= val);
+        });
+        document.getElementById('meter-status').textContent = star.dataset.msg;
+        spawnBurst(e.clientX, e.clientY, 18 + val * 4);
+        spawnFloatingLabel(e.clientX, e.clientY, `⭐ Payal`);
+        showToast(star.dataset.msg);
+      });
+    });
+
+    /* =========================================================================
+       8. MINI ARCHERY GAME FOR PAYAL (TEDDY + CHOCOLATES + MISSING YOU VOICE)
+       ========================================================================= */
+    const archCanvas = document.getElementById('archeryCanvas');
+    const archCtx = archCanvas.getContext('2d');
+    const aimSlider = document.getElementById('aim-slider');
+    const shootBtn = document.getElementById('shoot-btn');
+    const archStatus = document.getElementById('archery-status');
+    const giftBox = document.getElementById('gift-reward-box');
+
+    let arrowsFired = 0;
+    let perfectHits = 0;
+
+    const archState = {
+      w: 600,
+      h: 320,
+      bowX: 74,
+      bowY: 165,
+      aimAngle: 0, // radians
+      charging: false,
+      power: 0, // 0..1
+      targetX: 500,
+      targetY: 160,
+      targetPhase: 0,
+      targetR: 46,
+      arrow: null, // {x, y, vx, vy, angle}
+      stuckItems: [], // floating emojis on hit/miss
+      floatingGifts: []
+    };
+
+    function resizeArcheryCanvas() {
+      const rect = archCanvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        archCanvas.width = rect.width;
+        archCanvas.height = 320;
+        archState.w = archCanvas.width;
+        archState.h = archCanvas.height;
+        archState.bowY = archState.h / 2;
+        archState.targetX = archState.w - Math.max(70, archState.w * 0.14);
+      }
+    }
+    window.addEventListener('resize', resizeArcheryCanvas);
+    resizeArcheryCanvas();
+
+    aimSlider.addEventListener('input', () => {
+      archState.aimAngle = (parseFloat(aimSlider.value) * Math.PI) / 180;
+    });
+
+    function startCharge() {
+      if (archState.arrow) return;
+      sound.playClick(2);
+      archState.charging = true;
+      archState.power = 0.25;
+    }
+
+    function releaseArrow() {
+      if (!archState.charging || archState.arrow) return;
+      archState.charging = false;
+      sound.playBowRelease();
+
+      const speed = 8.5 + archState.power * 11.5;
+      archState.arrow = {
+        x: archState.bowX + 18,
+        y: archState.bowY,
+        vx: Math.cos(archState.aimAngle) * speed,
+        vy: Math.sin(archState.aimAngle) * speed,
+        angle: archState.aimAngle
+      };
+
+      arrowsFired++;
+      document.getElementById('arrows-fired').textContent = arrowsFired;
+      archState.power = 0;
+    }
+
+    // Canvas Pointer Aim + Hold-to-Shoot
+    archCanvas.addEventListener('pointermove', (e) => {
+      const rect = archCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const dx = Math.max(30, mx - archState.bowX);
+      const dy = my - archState.bowY;
+      const angle = Math.max(-0.62, Math.min(0.62, Math.atan2(dy, dx)));
+      archState.aimAngle = angle;
+      aimSlider.value = Math.round((angle * 180) / Math.PI);
+    });
+
+    archCanvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      const rect = archCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const dx = Math.max(30, mx - archState.bowX);
+      const dy = my - archState.bowY;
+      archState.aimAngle = Math.max(-0.62, Math.min(0.62, Math.atan2(dy, dx)));
+      aimSlider.value = Math.round((archState.aimAngle * 180) / Math.PI);
+      startCharge();
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (archState.charging) releaseArrow();
+    });
+
+    // Dedicated Shoot Button Support (Hold & Release)
+    shootBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      startCharge();
+    });
+    shootBtn.addEventListener('pointerup', releaseArrow);
+
+    function handleArrowResult(type, hitX, hitY) {
+      if (type === 'perfect') {
+        perfectHits++;
+        document.getElementById('perfect-hits').textContent = perfectHits;
+        sound.playUnlockChord();
+        launchButterflies(5);
+        const canvasRect = archCanvas.getBoundingClientRect();
+        spawnBurst(canvasRect.left + hitX, canvasRect.top + hitY, 40);
+
+        archStatus.className = 'archery-status perfect';
+        archStatus.innerHTML = `<span>🎯 <strong>PERFECT BULLSEYE, PAYAL!</strong> 🧸🍫💙 Unlocked Teddy, Chocolates &amp; a Missing You voice note!</span>`;
+        giftBox.classList.add('unlocked');
+
+        ['🧸', '🍫', '🍬', '💙', '🦋'].forEach((em, idx) => {
+          archState.floatingGifts.push({
+            x: hitX,
+            y: hitY,
+            vx: (Math.random() - 0.5) * 4,
+            vy: -2 - Math.random() * 2.5,
+            emoji: em,
+            life: 1,
+            delay: idx * 3
+          });
+        });
+
+        showToast(`Bullseye, Payal! 🧸🍫 Playing your "Missing You" voice note...`);
+        speakSoftVoice(missingYouVoiceLine, { rate: 0.92 });
+      } else {
+        sound.playErrorTone();
+        const sadEmojis = ['😢', '🥺', '😞', '💔'];
+        const pickedSad = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+
+        for (let i = 0; i < 4; i++) {
+          archState.floatingGifts.push({
+            x: Math.min(archState.w - 30, Math.max(40, hitX)),
+            y: Math.min(archState.h - 30, Math.max(40, hitY)),
+            vx: (Math.random() - 0.5) * 3,
+            vy: -1.6 - Math.random() * 1.8,
+            emoji: sadEmojis[i % sadEmojis.length],
+            life: 1,
+            delay: 0
+          });
+        }
+
+        archStatus.className = 'archery-status sad';
+        if (type === 'outer') {
+          archStatus.innerHTML = `<span>${pickedSad} So close, <strong>Payal</strong>! Hit the outer ring — aim for the glowing center heart for your Teddy &amp; Chocolates! 😢🥺</span>`;
+          showToast(`Almost a bullseye, Payal! ${pickedSad} Try again!`);
+        } else {
+          archStatus.innerHTML = `<span>${pickedSad} Missed the target, <strong>Payal</strong>! 😞💔 Draw again and hit the center bullseye!</span>`;
+          showToast(`Missed, Payal! ${pickedSad} Take another shot!`);
+        }
+      }
+    }
+
+    document.getElementById('replay-missing-btn').addEventListener('click', (e) => {
+      sound.playClick(6);
+      spawnBurst(e.clientX, e.clientY, 22);
+      speakSoftVoice(missingYouVoiceLine, { rate: 0.92 });
+      showToast(`Replaying "Missing You, Payal" voice note 🎙️🧸🍫`);
+    });
+
+    function drawArcheryLoop() {
+      const ctx = archCtx;
+      const { w, h, bowX, bowY } = archState;
+      ctx.clearRect(0, 0, w, h);
+
+      // Update Target gentle bobbing
+      archState.targetPhase += 0.025;
+      archState.targetY = h / 2 + Math.sin(archState.targetPhase) * (h * 0.24);
+
+      // Charging power oscillation
+      if (archState.charging) {
+        archState.power = Math.min(1, archState.power + 0.018);
+      }
+
+      // Draw subtle grid stars in arena
+      ctx.fillStyle = 'rgba(147, 197, 253, 0.18)';
+      for (let i = 0; i < 16; i++) {
+        const sx = ((i * 83) % w);
+        const sy = ((i * 57) % h);
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+
+      // Draw Target Rings
+      const tx = archState.targetX;
+      const ty = archState.targetY;
+      const r = archState.targetR;
+
+      // Glow aura behind target
+      const grad = ctx.createRadialGradient(tx, ty, 4, tx, ty, r + 22);
+      grad.addColorStop(0, 'rgba(0, 229, 255, 0.42)');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(tx, ty, r + 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer ring
+      ctx.beginPath();
+      ctx.arc(tx, ty, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f2557';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#60a5fa';
+      ctx.stroke();
+
+      // Middle ring
+      ctx.beginPath();
+      ctx.arc(tx, ty, r * 0.62, 0, Math.PI * 2);
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fill();
+      ctx.strokeStyle = '#93c5fd';
+      ctx.stroke();
+
+      // Perfect Bullseye Core
+      ctx.beginPath();
+      ctx.arc(tx, ty, r * 0.30, 0, Math.PI * 2);
+      ctx.fillStyle = '#00e5ff';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Target label
+      ctx.font = '600 11px Outfit, sans-serif';
+      ctx.fillStyle = '#bae6fd';
+      ctx.textAlign = 'center';
+      ctx.fillText('PAYAL 💙', tx, ty - r - 10);
+
+      // Trajectory preview dots while aiming/charging
+      const previewPower = archState.charging ? archState.power : 0.65;
+      const pSpeed = 8.5 + previewPower * 11.5;
+      let px = bowX + 18;
+      let py = bowY;
+      let pvx = Math.cos(archState.aimAngle) * pSpeed;
+      let pvy = Math.sin(archState.aimAngle) * pSpeed;
+      ctx.fillStyle = archState.charging ? 'rgba(0, 229, 255, 0.72)' : 'rgba(147, 197, 253, 0.35)';
+      for (let step = 0; step < 16; step++) {
+        px += pvx * 1.4;
+        py += pvy * 1.4;
+        pvy += 0.14 * 1.4;
+        ctx.beginPath();
+        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw Bow on Left
+      ctx.save();
+      ctx.translate(bowX, bowY);
+      ctx.rotate(archState.aimAngle);
+
+      const pullOffset = archState.charging ? archState.power * 18 : 0;
+
+      // Bowstring
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.lineTo(-8 - pullOffset, 0);
+      ctx.lineTo(0, 34);
+      ctx.strokeStyle = '#bae6fd';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Bow arc
+      ctx.beginPath();
+      ctx.arc(-8, 0, 36, -Math.PI * 0.42, Math.PI * 0.42);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+
+      // Loaded Arrow if none in flight
+      if (!archState.arrow) {
+        ctx.beginPath();
+        ctx.moveTo(-8 - pullOffset, 0);
+        ctx.lineTo(32 - pullOffset, 0);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        // Arrow tip
+        ctx.beginPath();
+        ctx.moveTo(36 - pullOffset, 0);
+        ctx.lineTo(27 - pullOffset, -4);
+        ctx.lineTo(27 - pullOffset, 4);
+        ctx.closePath();
+        ctx.fillStyle = '#00e5ff';
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Power bar UI inside canvas bottom-left
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+      ctx.fillRect(16, h - 22, 110, 8);
+      ctx.fillStyle = archState.charging ? '#00e5ff' : '#3b82f6';
+      ctx.fillRect(16, h - 22, 110 * (archState.charging ? archState.power : 0.65), 8);
+
+      // Update & Draw Flying Arrow
+      if (archState.arrow) {
+        const a = archState.arrow;
+        a.x += a.vx;
+        a.y += a.vy;
+        a.vy += 0.14; // gentle gravity
+        a.angle = Math.atan2(a.vy, a.vx);
+
+        ctx.save();
+        ctx.translate(a.x, a.y);
+        ctx.rotate(a.angle);
+        ctx.beginPath();
+        ctx.moveTo(-22, 0);
+        ctx.lineTo(14, 0);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(18, 0);
+        ctx.lineTo(9, -4.5);
+        ctx.lineTo(9, 4.5);
+        ctx.closePath();
+        ctx.fillStyle = '#00e5ff';
+        ctx.fill();
+        ctx.restore();
+
+        const dist = Math.hypot(a.x - tx, a.y - ty);
+        if (dist <= r * 0.36) {
+          archState.arrow = null;
+          handleArrowResult('perfect', tx, ty);
+        } else if (dist <= r && a.x >= tx - 10) {
+          archState.arrow = null;
+          handleArrowResult('outer', a.x, a.y);
+        } else if (a.x > w + 25 || a.y > h + 25 || a.y < -30) {
+          const hx = a.x;
+          const hy = a.y;
+          archState.arrow = null;
+          handleArrowResult('miss', hx, hy);
+        }
+      }
+
+      // Floating emojis in archery canvas (gifts or sad emojis)
+      for (let i = archState.floatingGifts.length - 1; i >= 0; i--) {
+        const fg = archState.floatingGifts[i];
+        fg.x += fg.vx;
+        fg.y += fg.vy;
+        fg.life -= 0.013;
+        if (fg.life <= 0) {
+          archState.floatingGifts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = fg.life;
+        ctx.font = '24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(fg.emoji, fg.x, fg.y);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(drawArcheryLoop);
+    }
+    drawArcheryLoop();
+
+    // Footer Hug & Relock
+    document.getElementById('hug-btn').addEventListener('click', (e) => {
+      sound.playUnlockChord();
+      launchButterflies(4);
+      spawnBurst(e.clientX, e.clientY, 35);
+      showToast('Giant blue stardust hug sent & received, Payal! 🤗💙🦋');
+      speakSoftVoice("Virtual hug received, Payal! Always keep smiling, Payal!");
+    });
+
+    document.getElementById('relock-btn').addEventListener('click', () => {
+      sound.playClick(1);
+      enteredCode = "";
+      updateDots();
+      lockBusy = false;
+      lockEmblem.textContent = '🦋';
+      lockEmblem.classList.remove('unlocking');
+      voiceFeedback.className = 'voice-feedback';
+      voiceFeedback.innerHTML = `<span>🎙️ Welcome back to your vault, Payal!</span>`;
+      mainSite.classList.remove('visible');
+      lockScreen.classList.remove('unlocked');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
